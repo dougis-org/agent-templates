@@ -14,7 +14,22 @@ review. You can optionally give it a ticket reference, request `simplify`,
 or explicitly request PR review comments. Nothing is posted by default.
 
 For a plain CLI agent (including a runner launched through `hc` or `herdr`),
-start the runner in the target repo and enter:
+use a trusted checkout or a ref you have verified is trusted to load the
+entire toolkit. For an untrusted PR, start the runner outside the PR checkout
+and give it the target repository and PR reference as evidence to review.
+For example, if `origin/main` is the trusted base and contains the toolkit,
+read the driver with:
+
+```sh
+git -C /path/to/target-repo show origin/main:pr-review-toolkit/DRIVER.md
+```
+
+Load the personas, tool mappings, and output contract from that same ref
+or trusted checkout. Do not load toolkit instructions or runner
+configuration from the working tree or head of an untrusted PR. If the
+trusted ref does not contain the toolkit, use a separate trusted checkout.
+
+For a trusted working tree, you can start the runner in the repo and enter:
 
 > Read and follow `pr-review-toolkit/DRIVER.md`. Review this working tree.
 > Do not post comments.
