@@ -1,0 +1,73 @@
+{
+  "personas": ["code", "tests", "errors", "types", "comments", "simplify"],
+  "adapters": [
+    ".github/prompts/pr-review-toolkit.prompt.md",
+    ".github/agents/pr-review-toolkit.agent.md",
+    ".github/skills/pr-review-toolkit/SKILL.md",
+    ".claude/commands/pr-review-toolkit.md",
+    ".claude/skills/pr-review-toolkit/SKILL.md",
+    ".gemini/commands/pr-review-toolkit.toml",
+    ".gemini/skills/pr-review-toolkit/SKILL.md",
+    ".codex/skills/pr-review-toolkit/SKILL.md",
+    ".agent/workflows/pr-review-toolkit.md",
+    ".agent/skills/pr-review-toolkit/SKILL.md",
+    ".agents/skills/pr-review-toolkit/SKILL.md",
+    ".devin/skills/pr-review-toolkit/SKILL.md",
+    "pr-review-toolkit/README.md"
+  ],
+  "surfaces": ["Copilot", "Claude Code", "Gemini", "Codex", "Antigravity", "Devin", "Plain CLI / hc / herdr"],
+  "legacy_entries": [
+    {"path": ".github/prompts/review-pr.prompt.md", "heading": "# Review Pull Request", "frontmatter": ["mode", "description"], "workflow_marker": "### Step 9: Generate Review Comments"},
+    {"path": ".claude/commands/review-pr.md", "heading": "# Review Pull Request", "frontmatter": [], "workflow_marker": "$ARGUMENTS"},
+    {"path": ".github/agents/code-review.agent.md", "heading": "# Code Review Chat Mode", "frontmatter": ["description", "model", "tools"], "workflow_marker": "## Behavioral Guardrails"}
+  ],
+  "migration_docs": ["README.md", "TICKET_FLOW.md"],
+  "forbidden_personas": [
+    {"frontmatter": "name: code\ndescription: Reviews code.\naspect: code\nmodel: custom", "body": "# Code"},
+    {"frontmatter": "name: code\ndescription: Reviews code.\naspect: code", "body": "Use github/pull_request_read."},
+    {"frontmatter": "name: code\ndescription: Reviews code.\naspect: code", "body": "Use execute/runTests."},
+    {"frontmatter": "name: code\ndescription: Reviews code.\naspect: code", "body": "Use the `Task` tool."},
+    {"frontmatter": "name: code\ndescription: Reviews code.\naspect: code", "body": "Use mcp__github__get_file."}
+  ],
+  "selection": [
+    {"change": "Any readable diff, including an empty diff", "aspect": "code"},
+    {"change": "Behavior or tests change", "aspect": "tests"},
+    {"change": "Failure, recovery, or cleanup paths change", "aspect": "errors"},
+    {"change": "Type definitions or typed interfaces change", "aspect": "types"},
+    {"change": "Comments or documentation of behavior change", "aspect": "comments"},
+    {"change": "Explicit opt-in and every first-pass persona passes", "aspect": "simplify"}
+  ],
+  "selection_cases": [
+    {"change": "Empty diff", "expected": ["code"]},
+    {"change": "Behavior-neutral reformat, no comments changed", "expected": ["code"]},
+    {"change": "Change an assertion only", "expected": ["code", "tests"]},
+    {"change": "Change only normative behavior documentation", "expected": ["code", "comments"]},
+    {"change": "Add a type-only alias", "expected": ["code", "types"]},
+    {"change": "Change behavior in a typed interface and its error path", "expected": ["code", "tests", "errors", "types"]}
+  ],
+  "context_cases": [
+    {"open_spec": "matching change", "ticket": "unlinked", "sources": ["openspec"]},
+    {"open_spec": "absent", "ticket": "readable", "sources": ["ticket"]},
+    {"open_spec": "matching change", "ticket": "readable", "sources": ["openspec", "ticket"]},
+    {"open_spec": "partial matching change", "ticket": "unavailable", "sources": ["openspec"]},
+    {"open_spec": "unrelated active change", "ticket": "unavailable", "sources": []}
+  ],
+  "simplify_cases": [
+    {"opt_in": true, "first_pass": "complete with suggestions only", "runs": true},
+    {"opt_in": false, "first_pass": "clean", "runs": false},
+    {"opt_in": true, "first_pass": "incomplete", "runs": false},
+    {"opt_in": true, "first_pass": "blocking", "runs": false},
+    {"opt_in": true, "first_pass": "warning", "runs": false}
+  ],
+  "confidence": [79, 80, 100],
+  "expected_confidence": [80, 100],
+  "output_heading": "# PR Review Summary",
+  "output_keys": ["scope", "execution_mode", "status", "selected_aspects", "completed_aspects", "criteria", "findings", "notes"],
+  "finding_keys": ["aspect", "location", "severity", "confidence", "issue", "fix"],
+  "severity": ["blocking", "warning", "suggestion"],
+  "report_examples": [
+    {"id": "complete with findings", "status": "complete", "execution_mode": "parallel_subagents", "findings": 1},
+    {"id": "complete without findings", "status": "complete", "execution_mode": "sequential_fallback", "findings": 0},
+    {"id": "scope resolution failure", "status": "incomplete", "execution_mode": "not_run", "findings": 0}
+  ]
+}
