@@ -33,8 +33,8 @@ criterion), `status` (`met`, `partial`, `unmet`, or `unverified`), and
 
 - `aspect`: which selected and completed reviewer produced the observation.
 - `location`: target-repository relative changed-file `path:line` (one-based
-  line). Use the reviewed head for additions and the base for deletion-only
-  findings; note deletion-side evidence in `issue`.
+  line). Use the reviewed head for PR additions and the merge base for PR
+  deletion-side findings; note deletion-side evidence in `issue`.
 - `severity`: a severity band.
 - `confidence`: integer confidence percentage from 0 to 100 before filtering.
 - `issue`: concrete issue and its impact, with supporting evidence when needed.
