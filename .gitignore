@@ -4,3 +4,4 @@
 # puts generated files in every diff and pull request.
 .verity/*
 .claude/settings.local.json
+.worktrees/

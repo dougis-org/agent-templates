@@ -5,10 +5,15 @@ description: 'Review a pull request against GitHub issue acceptance criteria wit
 
 # Review Pull Request
 
-Review a pull request against the requirements and acceptance criteria from a GitHub issue or Jira ticket, acting as a senior code reviewer focused on quality, maintainability, and correctness.
+> Deprecated: use [pr-review-toolkit](../../pr-review-toolkit/README.md).
+
+Review a pull request against the requirements and acceptance criteria from a
+GitHub issue or Jira ticket, acting as a senior code reviewer focused on
+quality, maintainability, and correctness.
 
 **Tool Requirements:**
-Refer to `.github/prompts/includes/mcp-tooling-requirements.md` for mandatory MCP tool usage.
+Refer to `.github/prompts/includes/mcp-tooling-requirements.md` for mandatory
+MCP tool usage.
 
 ## Required Inputs
 
@@ -16,6 +21,7 @@ Refer to `.github/prompts/includes/mcp-tooling-requirements.md` for mandatory MC
 **Pull Request:** {{pullRequest}}
 
 > ⚠️ This prompt requires:
+>
 > - A valid GitHub issue number or Jira ticket key containing acceptance criteria
 > - A pull request reference in one of these formats:
 >   - PR URL: `https://github.com/owner/repo/pull/123`
@@ -27,9 +33,11 @@ Refer to `.github/prompts/includes/mcp-tooling-requirements.md` for mandatory MC
 
 ### Step 0: Ticket Detection & Platform Resolution
 
-**Refer to `.github/prompts/includes/ticket-detection.md` for shared ticket detection logic.**
+**Refer to `.github/prompts/includes/ticket-detection.md` for shared ticket
+detection logic.**
 
 Apply the auto-detection steps:
+
 1. Parse input (numeric → GitHub, alphanumeric → Jira)
 2. Attempt to fetch from assumed platform
 3. If failed, try fallback platform
@@ -37,14 +45,15 @@ Apply the auto-detection steps:
 5. Establish PLATFORM and TICKET_ID context
 
 **Outputs from this step:**
+
 - `PLATFORM` = "github" | "jira"
 - `TICKET_ID` = normalized ticket identifier
 - Cached ticket data: title, description, AC, labels
 
-
 ### Step 1: Gather Context
 
-1. **Fetch ticket details** using the appropriate API (GitHub or Jira) for the provided identifier
+1. **Fetch ticket details** using the appropriate API (GitHub or Jira) for the
+   provided identifier
 2. **Extract and document:**
    - Summary and description
    - Acceptance Criteria (AC)
@@ -87,6 +96,7 @@ For each acceptance criterion from the GitHub issue:
 4. **Document gaps:** Flag any AC that appear unaddressed or partially implemented
 
 **Output format:**
+
 | AC # | Criterion Summary | Status | Evidence (files/lines) | Notes |
 |------|-------------------|--------|------------------------|-------|
 
@@ -97,24 +107,28 @@ For each acceptance criterion from the GitHub issue:
 Review each changed file for quality standards:
 
 #### 4.1 Readability & Maintainability
+
 - [ ] Code is self-documenting with clear naming
 - [ ] Complex logic has explanatory comments
 - [ ] Consistent style with existing codebase
 - [ ] No dead code or commented-out blocks
 
 #### 4.2 Design & Architecture
+
 - [ ] Single responsibility principle followed
 - [ ] Appropriate abstraction level
 - [ ] Dependencies are minimal and explicit
 - [ ] Changes align with existing patterns
 
 #### 4.3 Error Handling
+
 - [ ] Errors are handled appropriately
 - [ ] Error messages are informative
 - [ ] Failure modes are considered
 - [ ] No swallowed exceptions
 
 #### 4.4 Security Considerations
+
 - [ ] No hardcoded secrets or credentials
 - [ ] Input validation where applicable
 - [ ] No obvious injection vulnerabilities
@@ -131,6 +145,7 @@ Examine the PR diff for duplication:
 3. **Copy-paste indicators:** Similar blocks with minor variations
 
 **For each duplication found:**
+
 - Severity: Minor / Moderate / Significant
 - Location: File(s) and line ranges
 - Recommendation: Extract utility, use existing, or accept with justification
@@ -189,6 +204,7 @@ Verify business logic clarity and correctness:
 4. **Logic correctness:** Does the logic produce expected outcomes?
 
 **Questions to raise for unclear logic:**
+
 - What business rule does this implement?
 - Is this behavior documented or specified?
 - How does this interact with existing business rules?
@@ -200,7 +216,8 @@ Verify business logic clarity and correctness:
 For each issue found, prepare a review comment:
 
 **Comment structure:**
-```
+
+```text
 **[Severity]** Category
 
 Description of the issue or suggestion.
@@ -211,6 +228,7 @@ Description of the issue or suggestion.
 ```
 
 **Severity levels:**
+
 - 🔴 **Blocking:** Must be resolved before merge
 - 🟡 **Warning:** Should be addressed, may defer with justification  
 - 🟢 **Suggestion:** Nice-to-have improvement
@@ -270,6 +288,7 @@ Description of the issue or suggestion.
 ## Escalation Triggers
 
 Immediately flag for human reviewer attention if:
+
 - Any blocking security vulnerability detected
 - AC cannot be verified from the changes
 - Significant architectural concerns

@@ -8,7 +8,8 @@
 
 ## Overview
 
-This guide describes the complete workflow for working a GitHub Issue or Jira ticket from discovery through resolution, using the agent-templates system.
+This guide describes the complete workflow for working a GitHub Issue or Jira
+ticket from discovery through resolution, using the agent-templates system.
 
 **Quick Reference:**
 
@@ -21,7 +22,7 @@ flowchart LR
   E --> F["👀 review-ticket-work"]
   F --> G["🎯 cut-pr"]
   G --> H["👤 Human Review<br/>PR"]
-  H --> I["📝 review-pr"]
+  H --> I["📝 pr-review-toolkit"]
   I --> J["✅ Done<br/>Merge PR"]
   
   style A fill:#4CAF50,color:#fff
@@ -34,12 +35,15 @@ flowchart LR
 
 ### Automated Workflow Execution
 
-For **automated orchestration** of this entire workflow with quality gates and human checkpoints, use the **Orchestrator Agent**:
+For **automated orchestration** of this entire workflow with quality gates and
+human checkpoints, use the **Orchestrator Agent**:
 
 - **Prompt:** [.github/prompts/orchestrate-ticket.prompt.md](.github/prompts/orchestrate-ticket.prompt.md)
 - **Agent:** [.github/agents/ticket-orchestrator.agent.md](.github/agents/ticket-orchestrator.agent.md)
 
-The orchestrator automates all phases, enforces quality gates, and pauses at human review checkpoints (post-plan and post-PR). See [README.md](./README.md#orchestrator-agent) for getting started.
+The orchestrator automates all phases, enforces quality gates, and pauses at
+human review checkpoints (post-plan and post-PR). See
+[README.md](./README.md#orchestrator-agent) for getting started.
 
 ---
 
@@ -103,14 +107,14 @@ The orchestrator automates all phases, enforces quality gates, and pauses at hum
 
 **Input:**
 
-```
+```text
 find-next-ticket mode is active
 No inputs required (optional: ask for assignee preference)
 ```
 
 **Output:**
 
-```
+```text
 #<issue-number>
 ```
 
@@ -154,7 +158,7 @@ If no executable issue exists, `find-next-ticket` returns a blocker explanation:
 
 **Input:**
 
-```
+```text
 Ticket Identifier: {{TICKET_ID}} (required)
 Additional Links: {{OPTIONAL_REFS}} (optional)
 Target Date/Milestone: {{TARGET_DATE}} (optional)
@@ -162,7 +166,7 @@ Target Date/Milestone: {{TARGET_DATE}} (optional)
 
 **Output:**
 
-```
+```text
 Plan file: docs/plan/tickets/{{TICKET_ID}}-plan.md
   - 11 required sections
   - TDD test cases documented
@@ -196,7 +200,7 @@ Before finalizing the plan, **ALWAYS evaluate decomposition**:
 **Decomposition output (if recommended):**
 
 | Slice | Title | Type | Rationale | ACs | Depends | Effort |
-|-------|-------|------|-----------|-----|---------|--------|
+| ------- | ------- | ------ | ----------- | ----- | --------- | -------- |
 | 1 | ... | Feature | ... | ... | None | S/M/L |
 | 2 | ... | Feature | ... | ... | #1 | S/M/L |
 | 3 | ... | Feature | ... | ... | #1, #2 | S/M/L |
@@ -252,7 +256,7 @@ Before finalizing the plan, **ALWAYS evaluate decomposition**:
 
 **Input:**
 
-```
+```text
 Ticket Identifier: {{TICKET_ID}}
   (GitHub: numeric #123)
   (Jira: alphanumeric KEY-456)
@@ -260,7 +264,7 @@ Ticket Identifier: {{TICKET_ID}}
 
 **Output:**
 
-```
+```text
 Analysis Report (Markdown):
 - AC Coverage: [table of acceptance criteria]
 - Coverage Gaps: [list of missing coverage]
@@ -304,7 +308,7 @@ Analysis Report (Markdown):
 
 **Input:**
 
-```
+```text
 Ticket Identifier: {{TICKET_ID}}
 Plan File: docs/plan/tickets/{{TICKET_ID}}-plan.md (for review)
 Analysis Report: (from Step 3.1)
@@ -355,14 +359,14 @@ Analysis Report: (from Step 3.1)
 
 **Input:**
 
-```
+```text
 Ticket Identifier: {{TICKET_ID}} (required)
 Plan File Path: docs/plan/tickets/{{TICKET_ID}}-plan.md (auto-detected)
 ```
 
 **Output:**
 
-```
+```text
 ✅ All tests pass
 ✅ All linters pass
 ✅ No quality gate failures
@@ -377,9 +381,9 @@ Coverage: [percentage]
 **Implementation Phases (from plan):**
 
 | Phase | Focus | Output |
-|-------|-------|--------|
-| 2 (RED) | Unit tests (nominal, boundary, error) | Test suite with all tests failing |
-| 2 (RED) | Integration tests (containers/mocks) | Integration test suite failing |
+| ------- | ------- | -------- |
+| 2 (RED) | Unit tests (nominal, boundary, error) | Failing unit tests |
+| 2 (RED) | Integration tests (containers/mocks) | Failing integration tests |
 | 2 (RED) | Contract/API tests | Contract tests failing |
 | 2 (RED) | Regression tests | Regression tests failing |
 | 3 (GREEN) | Domain / DTOs | Code passes tests |
@@ -436,13 +440,13 @@ Coverage: [percentage]
 
 **Input:**
 
-```
+```text
 Ticket Identifier: {{TICKET_ID}} (required)
 ```
 
 **Output:**
 
-```
+```text
 Review Report (Markdown):
 - AC Coverage: [table mapping ACs to code]
 - Quality Issues: [linting, duplication, complexity]
@@ -479,7 +483,7 @@ Review Report (Markdown):
 
 **Input:**
 
-```
+```text
 Current Branch: (auto-detected)
 Ticket ID: (auto-detected from branch name or provided)
 Additional Comments: {{OPTIONAL}} (for PR notes)
@@ -487,7 +491,7 @@ Additional Comments: {{OPTIONAL}} (for PR notes)
 
 **Output:**
 
-```
+```text
 ✅ PR Created
 PR URL: https://github.com/owner/repo/pull/123
 Title: feat(api): #456 add user authentication endpoint
@@ -530,7 +534,7 @@ Status: Open (ready for review)
 
 **Input:**
 
-```
+```text
 Ticket Identifier: {{TICKET_ID}}
 Pull Request: {{PR_URL}} (from Step 5.2)
 Implementation Summary: (code changes overview)
@@ -561,60 +565,33 @@ Implementation Summary: (code changes overview)
 
 ### Step 6.1: Review Pull Request
 
-**Mode:** `review-pr` (Prompt)  
-**Type:** Prompt  
-**Purpose:** Final review before merge (can be external reviewer or self-review)
+Use [`pr-review-toolkit/`](pr-review-toolkit/README.md) for advisory review
+after the Human Review checkpoint. Supply the PR reference, and optionally
+give it a ticket, request `simplify`, or request PR comments. Without a PR
+reference, the toolkit reviews the working tree.
 
-**What it does:**
+The pre-step checks the target repository for matching OpenSpec artifacts
+and reads linked ticket acceptance criteria when available. It uses the
+available sources to assess the change before dispatching reviewers.
 
-- Loads ticket from GitHub/Jira (for acceptance criteria)
-- Fetches PR details and code diff
-- Maps each AC to code changes
-- Reviews code quality:
-  - Readability & maintainability
-  - Design & architecture
-  - Error handling
-  - Security considerations
-- Checks for duplication
-- Assesses complexity
-- Reviews business logic clarity
+The six aspects are `code`, `tests`, `errors`, `types`, `comments`, and
+`simplify`. The driver selects applicable aspects from the diff, executes
+them as parallel sub-agents when supported, and discloses sequential
+fallback when unsupported. Opt-in `simplify` checks complexity and
+duplication within the diff and against related code across the repository.
 
-**Input:**
+The [output contract](pr-review-toolkit/OUTPUT.md) defines the
+`# PR Review Summary` and its JSON criteria, coverage, and findings.
+Findings use blocking, warning, or suggestion severity. The toolkit neither
+approves nor merges PRs, and posts comments only when explicitly requested.
 
-```
-Ticket Identifier: {{TICKET_ID}} (required)
-Pull Request: {{PR_URL_OR_OWNER/REPO#NUMBER}} (required)
-```
-
-**Output:**
-
-```
-Review Report (Markdown):
-- AC Coverage: [table of AC validation]
-- Code Quality Issues: [severity + recommendations]
-- Duplication Found: [if any, with suggestions]
-- Complexity Assessment: [methods > 20 lines, nesting > 3, etc.]
-- Security Review: [credentials, input validation, etc.]
-- Business Logic: [clarity assessment]
-- Recommendation: [APPROVE / REQUEST_CHANGES / COMMENT]
-```
-
-**Severity Levels:**
-
-- 🔴 **CRITICAL/Blocking:** Must resolve before merge
-- 🟡 **HIGH:** Should address; significant impact
-- 🟢 **MEDIUM:** Nice-to-have; improves quality
-- 💡 **LOW:** Highlights or documentation
-
-**Actions:**
-
-- ✅ All checks pass → Approve PR
-- 🔴 Critical issues → Request changes (block merge)
-- 🟡 High priority items → Comment (can merge with follow-up)
-- 💡 Low priority → Comment (informational)
+To install or sync, copy `pr-review-toolkit/` into the target repository
+root and copy the chosen adapter to its matching path. Sync them together;
+copy the toolkit separately when using the `.github/`-only sync prompt.
 
 **Next Step:**
-→ **Done** (if approved) OR Back to **Step 4.1: Work Ticket** (if changes needed)
+→ Merge after human approval and required checks, or return to
+**Step 4.1: Work Ticket** if changes are needed.
 
 ---
 
@@ -692,7 +669,7 @@ graph TD
     
     subgraph Phase6["Phase 6: Code Review & Merge"]
         direction LR
-        U["📝 Review PR<br/>Code review"]
+        U["📝 pr-review-toolkit<br/>Advisory review"]
         V{Approve?}
         W["🔧 Update Code<br/>Request Changes"]
         X["✅ DONE<br/>Merge PR"]
@@ -731,22 +708,22 @@ graph TD
 
 ### Scenario A: Happy Path (Start to Finish)
 
-```
+```text
 1. find-next-ticket → returns #42
 2. plan-ticket #42 → creates plan file, no decomposition needed
 3. analyze-ticket #42 → plan is valid
 4. work-ticket #42 → all tests pass, quality gates pass
 5. (optional) review-ticket-work #42 → no issues
 6. cut-pr → PR #123 created
-7. review-pr → approve
-8. ✅ Merge & close
+7. Human Review → pr-review-toolkit → resolve findings
+8. ✅ Merge & close after approval and required checks
 ```
 
 **Time:** ~4-6 hours depending on complexity
 
 ### Scenario B: Decomposition Recommended
 
-```
+```text
 1. find-next-ticket → returns #42
 2. plan-ticket #42 → "Recommend decomposing into 3 slices"
 3. → User approves decomposition
@@ -758,7 +735,7 @@ graph TD
 
 ### Scenario C: Blocking Dependencies
 
-```
+```text
 1. find-next-ticket → no tickets executable
    Output: "#10 is blocked by #8 (in draft)"
 2. → Select #8 instead, work it first
@@ -767,7 +744,7 @@ graph TD
 
 ### Scenario D: Plan Revisions
 
-```
+```text
 1. find-next-ticket → #42
 2. plan-ticket #42 → plan created
 3. analyze-ticket #42 → plan has gaps
@@ -778,7 +755,7 @@ graph TD
 
 ### Scenario E: Quality Gate Failure
 
-```
+```text
 1-4. work-ticket → Phase 5 quality gates fail
     - Duplication detected
     - Test coverage dropped
@@ -789,7 +766,7 @@ graph TD
 
 ### Scenario F: Multiple Sub-Issues
 
-```
+```text
 Same as Scenario B
 ```
 
@@ -836,13 +813,13 @@ Same as Scenario B
 ### Common Issues & Resolutions
 
 | Issue | Cause | Resolution |
-|-------|-------|-----------|
+| ------- | ------- | ----------- |
 | "Plan file not found" | plan-ticket wasn't run | Run plan-ticket first |
-| Tests failing | Code doesn't implement spec | Go back to work-ticket (REFACTOR) |
+| Tests failing | Code differs from spec | Rework in work-ticket (REFACTOR) |
 | Merge conflicts | Branch behind main | Pull main, rebase, resolve conflicts |
-| PR won't create | Branch not pushed | Push all commits first (cut-pr validates) |
+| PR won't create | Branch not pushed | Push all commits first |
 | AC not satisfied | Implementation incomplete | Compare PR diff to plan ACs |
-| Duplication found | Similar code already exists | Refactor to use existing utility |
+| Duplication found | Similar code exists | Reuse the existing utility |
 
 ---
 
@@ -887,9 +864,11 @@ This workflow provides:
 7. **Approval:** External review and approval
 8. **Completion:** Merge and close ticket
 
-**Key Principle:** Each step builds on the previous, with clear inputs/outputs and decision points.
+**Key Principle:** Each step builds on the previous, with clear inputs/outputs
+and decision points.
 
-**Philosophy:** TDD-first, quality-gated, self-documenting through plans, minimal rework through validation.
+**Philosophy:** TDD-first, quality-gated, self-documenting through plans,
+minimal rework through validation.
 
 ---
 
