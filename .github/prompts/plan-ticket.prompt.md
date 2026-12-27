@@ -52,14 +52,14 @@ Apply the auto-detection steps:
 
 1. Ensure clean workspace (`git status` empty) and sync main:
    - `git checkout main && git pull --ff-only`
-2. Determine branch prefix:
-   - GitHub: Use labels if present, default to `feature`
-   - Jira: Use ticket type (Story → feature, Bug → fix, Task → chore, Epic → epic)
+2. Determine branch prefix and lowercase ticket token per `.github/prompts/includes/branch-commit-guidance.md`:
+   - Prefix: active harness (`cc`, `oc`, `ag`, `devin`, `codex`, `copilot`) or `hotfix`
+   - Ticket token: lowercase Jira key (e.g. `tools-20`) or `gh-<number>` for GitHub issues (or `no-ticket`)
 3. Create or reuse shared issue branch:
    - Use GitHub MCP server to list/create branches as needed
-   - `git switch -c <PREFIX>/{{TICKET_ID}}-short-kebab-summary` (truncate ≤ ~60 chars) OR
-   - `git switch <PREFIX>/{{TICKET_ID}}-short-kebab-summary` if exists
-4. Confirm: "Planning {{PLATFORM}} {{TICKET_ID}} on branch <PREFIX>/{{TICKET_ID}}-short-kebab-summary"
+   - `git switch -c <prefix>/<ticket-token>-short-kebab-summary` (truncate ≤ ~60 chars) OR
+   - `git switch <prefix>/<ticket-token>-short-kebab-summary` if exists
+4. Confirm: "Planning {{PLATFORM}} {{TICKET_ID}} on branch <prefix>/<ticket-token>-short-kebab-summary"
 5. Future ticket updates must use appropriate API (GitHub or Jira) — never manual text unless API unavailable (then note fallback)
    (Shared conventions: `.github/prompts/includes/branch-commit-guidance.md`)
 
