@@ -3,18 +3,24 @@
 Use this include for both planning and work prompts to keep conventions DRY.
 
 ## Branch Naming
-Determine `<prefix>` from issue type or context (default to `feature`):
-- Bug → `bugfix`
-- Story / Feature / Task → `feature`
-- Improvement / Chore / Maintenance → `chore`
-- Spike / Investigation → `spike`
-- Otherwise → `feature`
+`<prefix>` is the agent harness doing the work:
+
+- Claude Code → `cc`
+- OpenCode → `oc`
+- Antigravity → `ag`
+- Devin → `devin`
+- Codex → `codex`
+- Copilot → `copilot`
 
 Format:
 ```
-<prefix>/<ISSUE_NUMBER>-short-kebab-summary
+<prefix>/<issue-key>-short-kebab-summary
 ```
 Rules:
+
+- `<issue-key>` is the lowercase Jira key (`tools-7`) or `gh-<number>` for a
+  GitHub issue; with no issue, use `no-ticket`
+- `hotfix/<slug>` is also accepted
 - Lowercase, kebab-case summary (omit stop-words, truncate total length ≲ 60 chars)
 - Reuse the SAME branch for plan + implementation
 - If branch exists remotely only: `git fetch origin && git switch <branch>`
@@ -54,6 +60,6 @@ chore(prompt): #240 streamline work-ticket instructions
 
 ## Push & PR
 ```
-git push -u origin <prefix>/<ISSUE_NUMBER>-short-kebab-summary
+git push -u origin <prefix>/<issue-key>-short-kebab-summary
 ```
 Open PR referencing GitHub issue and plan file; include risk, rollout, test evidence.

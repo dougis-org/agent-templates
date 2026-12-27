@@ -69,8 +69,9 @@ git merge --abort
 - If not found: PR_TEMPLATE = null (will use best practices structure in Phase 2)
 
 **1.2 Auto-detect Ticket Identifier (if not provided):**
-- Parse CURRENT_BRANCH for pattern: `<prefix>/<ISSUE_NUMBER>-<summary>` or `<prefix>/<TICKET_KEY>-<summary>`
-- If pattern matches: extract and use as TICKET_ID
+- Parse CURRENT_BRANCH for pattern: `<prefix>/gh-<ISSUE_NUMBER>-<summary>` or `<prefix>/<lowercase-ticket-key>-<summary>`
+- If pattern matches: extract TICKET_ID
+  (the number for `gh-`, else the uppercased key)
 - Otherwise: TICKET_ID remains unset (PR will proceed without ticket reference)
 
 **1.3 Analyze changes:**
