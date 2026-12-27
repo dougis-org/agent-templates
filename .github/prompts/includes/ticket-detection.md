@@ -102,11 +102,9 @@ Once platform is determined, use these conventions:
 ### GitHub
 - Issue number: numeric (e.g., `123`)
 - Plan file: `docs/plan/tickets/{{ISSUE_NUMBER}}-plan.md`
-- Branch prefix: `feature`, `fix`, `docs`, etc. (derived from label or user input)
-- Branch name: `<prefix>/{{ISSUE_NUMBER}}-short-kebab-summary`
+- Branch name: `<prefix>/gh-{{ISSUE_NUMBER}}-short-kebab-summary` (see `branch-commit-guidance.md`)
 
 ### Jira
 - Ticket key: alphanumeric (e.g., `PROJ-123`)
 - Plan file: `docs/plan/tickets/{{TICKET_KEY}}-plan.md`
-- Branch prefix: derived from ticket type (Story, Bug, Task, Epic)
-- Branch name: `<prefix>/{{TICKET_KEY}}-short-kebab-summary`
+- Branch name: `<prefix>/<lowercase-ticket-key>-short-kebab-summary` (see `branch-commit-guidance.md`)

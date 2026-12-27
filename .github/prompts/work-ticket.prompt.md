@@ -142,7 +142,7 @@ Failures → fix root cause (never dilute tests).
 ## Phase 7: Commit & PR
 7.1 `git add .`
 7.2 `git commit -m "feat(<scope>): {{JIRA_KEY}} <concise summary>"` (use `fix|chore|refactor|docs|test` as appropriate; include `-S` flag per `.github/prompts/includes/signed-commits-requirement.md` configuration)
-7.3 `git push -u origin <prefix>/{{JIRA_KEY}}-short-kebab-summary`
+7.3 `git push -u origin <prefix>/<lowercase-jira-key>-short-kebab-summary`
 7.4 Open PR (template) including: ticket, plan link, summary, risk (plan §6), rollout (plan §9), test evidence, flag usage
 7.5 Request CODEOWNERS & domain reviewers
 7.6 Comment PR link in Jira & transition → Code Review
