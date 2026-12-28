@@ -1,6 +1,9 @@
 # Review Pull Request
 
-Review a pull request against GitHub issue acceptance criteria with focus on code quality.
+> Deprecated: use [pr-review-toolkit](../../pr-review-toolkit/README.md).
+
+Review a pull request against GitHub issue acceptance criteria with focus on
+code quality.
 
 ## Input
 
@@ -12,7 +15,8 @@ Ticket identifier and PR reference: $ARGUMENTS
 2. Apply behavioral guardrails from `.github/agents/code-review.agent.md`
 3. Read shared includes as referenced by the prompt:
    - `.github/prompts/includes/ticket-detection.md` for platform detection
-4. Use the tool mapping in `CLAUDE.md` to translate MCP tool references to Claude Code equivalents
+4. Use the tool mapping in `CLAUDE.md` to translate MCP tool references to
+   Claude Code equivalents
 5. Use `gh pr view` and `gh pr diff` for PR details (replaces MCP `github/pull_request_read`)
 6. Execute all 9 steps as defined in the prompt file
 7. Produce the review summary using the template in the prompt file
