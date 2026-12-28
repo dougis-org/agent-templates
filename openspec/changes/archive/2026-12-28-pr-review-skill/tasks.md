@@ -12,20 +12,20 @@ Required approvals: change owner for apply and required PR reviewers.
 Write the failing test first. Run the contract suite with
 `python3 -m unittest discover -s .github/prompts/__tests__ -p 'test_*.py'`.
 
-- [ ] 1. Add the fixture-backed contract suite, toolkit layout, portable
+- [x] 1. Add the fixture-backed contract suite, toolkit layout, portable
   personas, capability map, and thin adapters with invocation docs.
   Verify: contract suite checks the installed layout and a fresh local
   installation starts the driver after tasks 2–4. Tests: T01, T15.
-- [ ] 2. Add scope resolution and the OpenSpec/ticket criteria pre-step with
+- [x] 2. Add scope resolution and the OpenSpec/ticket criteria pre-step with
   evidence-handling docs and normal, empty, and error fixtures.
   Verify: fixture reviews use the intended diff and identify context
   presence or absence. Tests: T02–T05.
-- [ ] 3. Add selection, parallel dispatch, sequential fallback and the
+- [x] 3. Add selection, parallel dispatch, sequential fallback and the
   deferred `simplify` stage with repository-wide evidence. Document trigger
   rules and run-mode diagnostics.
   Verify: fixture runs record selected and completed personas, dispatch
   order, and change-related simplification findings. Tests: T06–T11.
-- [ ] 4. Add aggregation, the stable summary with its documented schema,
+- [x] 4. Add aggregation, the stable summary with its documented schema,
   and opt-in commenting. Document incomplete-run diagnostics and use an
   incomplete report as the alert to investigate missing coverage.
   Verify: contract suite parses normal, empty and incomplete reports;
@@ -36,7 +36,7 @@ Write the failing test first. Run the contract suite with
   `TICKET_FLOW.md`.
   Verify: contract suite checks legacy paths and links; compare workflow
   documentation to the existing human checkpoint. Tests: T14.
-- [ ] 6. Run end-to-end acceptance and CI-equivalent validation.
+- [x] 6. Run end-to-end acceptance and CI-equivalent validation.
   Verify: contract suite, fixture runs, Markdownlint, and
   `openspec validate pr-review-skill --strict`. Tests: T01–T15.
 
