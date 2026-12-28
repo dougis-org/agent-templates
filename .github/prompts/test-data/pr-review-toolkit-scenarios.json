@@ -62,12 +62,12 @@
   "confidence": [79, 80, 100],
   "expected_confidence": [80, 100],
   "output_heading": "# PR Review Summary",
-  "output_keys": ["scope", "execution_mode", "status", "selected_aspects", "completed_aspects", "criteria", "findings", "notes"],
+  "output_keys": ["scope", "base_revision", "head_revision", "execution_mode", "status", "selected_aspects", "completed_aspects", "criteria", "findings", "notes"],
   "finding_keys": ["aspect", "location", "severity", "confidence", "issue", "fix"],
   "severity": ["blocking", "warning", "suggestion"],
   "report_examples": [
-    {"id": "complete with findings", "status": "complete", "execution_mode": "parallel_subagents", "findings": 1},
-    {"id": "complete without findings", "status": "complete", "execution_mode": "sequential_fallback", "findings": 0},
-    {"id": "scope resolution failure", "status": "incomplete", "execution_mode": "not_run", "findings": 0}
+    {"id": "complete with findings", "status": "complete", "execution_mode": "parallel_subagents", "findings": 1, "base_revision": "0123456789abcdef0123456789abcdef01234567", "head_revision": "abcdef0123456789abcdef0123456789abcdef01"},
+    {"id": "complete without findings", "status": "complete", "execution_mode": "sequential_fallback", "findings": 0, "base_revision": "HEAD", "head_revision": "working-tree"},
+    {"id": "scope resolution failure", "status": "incomplete", "execution_mode": "not_run", "findings": 0, "base_revision": null, "head_revision": null}
   ]
 }

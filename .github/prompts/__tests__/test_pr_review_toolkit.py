@@ -140,6 +140,8 @@ class TestPRReviewToolkit(unittest.TestCase):
                 self.assertTrue(payload.endswith("\n```"))
                 report = json.loads(payload.removesuffix("\n```"))
                 self.assertCountEqual(report, FIXTURES["output_keys"])
+                self.assertEqual(report["base_revision"], case["base_revision"])
+                self.assertEqual(report["head_revision"], case["head_revision"])
                 self.assertEqual(report["status"], case["status"])
                 self.assertEqual(report["execution_mode"], case["execution_mode"])
                 self.assertLessEqual(

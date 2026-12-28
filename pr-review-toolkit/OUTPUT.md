@@ -10,6 +10,8 @@ individual items. Use empty arrays rather than omitting empty fields.
 | Key | Contract |
 | --- | --- |
 | `scope` | Object with `kind` and `reference` fields. |
+| `base_revision` | Reviewed baseline revision string, or `null`. |
+| `head_revision` | Reviewed head revision string, or `null`. |
 | `execution_mode` | `parallel_subagents`, `sequential_fallback`, `not_run`. |
 | `status` | `complete` or `incomplete`; completeness is not approval. |
 | `selected_aspects` | Array of unique selected persona names. |
@@ -23,6 +25,12 @@ for the local `reference` string when known; for a PR use its URL when
 available or the requested reference. If scope could
 not be resolved, retain the input reference and set `status` to
 `incomplete` and `execution_mode` to `not_run`.
+
+Always include both revision fields. For a PR, use the full commit IDs of
+the diff's merge base and reviewed PR head, respectively. For a local
+working-tree review against `HEAD`, use `HEAD` and `working-tree`. Use
+`null` for each unavailable or inapplicable revision, preserving any
+revision that was resolved.
 
 Each criteria result is an object with string fields `source` (`openspec`
 or `ticket`), `reference` (artifact path and scenario or ticket and
@@ -59,6 +67,8 @@ incomplete coverage in `notes`; do not present an incomplete run as clean.
 ```json
 {
   "scope": {"kind": "pr", "reference": "example/project#12"},
+  "base_revision": "0123456789abcdef0123456789abcdef01234567",
+  "head_revision": "abcdef0123456789abcdef0123456789abcdef01",
   "execution_mode": "parallel_subagents",
   "status": "complete",
   "selected_aspects": ["code", "tests", "errors"],
@@ -94,6 +104,8 @@ incomplete coverage in `notes`; do not present an incomplete run as clean.
 ```json
 {
   "scope": {"kind": "working_tree", "reference": "example/project worktree"},
+  "base_revision": "HEAD",
+  "head_revision": "working-tree",
   "execution_mode": "sequential_fallback",
   "status": "complete",
   "selected_aspects": ["code"],
@@ -113,6 +125,8 @@ incomplete coverage in `notes`; do not present an incomplete run as clean.
 ```json
 {
   "scope": {"kind": "pr", "reference": "example/project#12"},
+  "base_revision": null,
+  "head_revision": null,
   "execution_mode": "not_run",
   "status": "incomplete",
   "selected_aspects": [],
